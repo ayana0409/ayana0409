@@ -3,7 +3,17 @@ import path from 'node:path';
 
 const USERNAME = process.env.GITHUB_ACTOR || 'ayana0409';
 const TOKEN = process.env.PROFILE_STATS_TOKEN;
-const EXCLUDED_LANGS = new Set(['go', 'python', 'html', 'css', 'shell', 'dockerfile']);
+const EXCLUDED_LANGS = new Set([
+  'go',
+  'python',
+  'html',
+  'css',
+  'scss',
+  'sass',
+  'less',
+  'shell',
+  'dockerfile',
+]);
 
 if (!TOKEN) {
   throw new Error('Missing PROFILE_STATS_TOKEN environment variable');
@@ -101,8 +111,8 @@ function aggregateLanguages(repos) {
     .slice(0, 5);
 
   const total = sorted.reduce((acc, [, s]) => acc + s, 0) || 1;
-  // Thang sắc độ monochrome tinh tế từ trắng sáng đến xám than
-  const palette = ['#FAFAFA', '#A1A1AA', '#71717A', '#52525B', '#3F3F46'];
+  // Thang trắng tinh khiết -> xám thép đặc trưng của SpaceX UI
+  const palette = ['#FFFFFF', '#A3A3A3', '#737373', '#404040', '#262626'];
 
   return sorted.map(([name, size], idx) => ({
     name,
@@ -116,13 +126,14 @@ function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestS
   const updatedAt = new Date().toISOString().slice(0, 10);
   const padX = 36;
   const barWidth = 840 - padX * 2;
-  const gap = 4;
+  const gap = 3;
   let currentX = padX;
 
+  // Thanh tỷ lệ góc vuông sắc cạnh (rx="0")
   const barSegments = langs
     .map((l, i) => {
-      const w = Math.max(6, Math.round(l.ratio * barWidth) - (i < langs.length - 1 ? gap : 0));
-      const rect = `<rect x="${currentX}" y="142" width="${w}" height="6" rx="3" fill="${l.color}" />`;
+      const w = Math.max(4, Math.round(l.ratio * barWidth) - (i < langs.length - 1 ? gap : 0));
+      const rect = `<rect x="${currentX}" y="142" width="${w}" height="5" fill="${l.color}" />`;
       currentX += w + gap;
       return rect;
     })
@@ -132,53 +143,61 @@ function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestS
     .map((l, i) => {
       const x = padX + i * 155;
       return `
-      <g transform="translate(${x}, 170)">
-        <circle cx="4" cy="-4" r="3.5" fill="${l.color}" />
-        <text x="14" y="0" fill="#D4D4D8" font-size="12" font-weight="500">${l.name}</text>
-        <text x="92" y="0" fill="#71717A" font-size="12">${l.pct}%</text>
+      <g transform="translate(${x}, 168)">
+        <rect x="0" y="-7" width="7" height="7" fill="${l.color}" />
+        <text x="13" y="0" class="sans" fill="#E5E5E5" font-size="11.5" font-weight="500" letter-spacing="0.02em">${l.name.toUpperCase()}</text>
+        <text x="13" y="14" class="mono" fill="#737373" font-size="10.5">${l.pct}%</text>
       </g>`;
     })
     .join('');
 
-  return `<svg width="840" height="196" viewBox="0 0 840 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  return `<svg width="840" height="204" viewBox="0 0 840 204" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
-    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
   </style>
 
-  <!-- Clean Matte Surface -->
-  <rect x="0.5" y="0.5" width="839" height="195" rx="14" fill="#09090B" stroke="#27272A" />
+  <!-- Pure Black Aerospace Surface -->
+  <rect x="0.5" y="0.5" width="839" height="203" fill="#000000" stroke="#262626" />
 
-  <!-- Minimal Header -->
-  <g class="sans">
-    <text x="${padX}" y="34" fill="#FAFAFA" font-size="13" font-weight="600" letter-spacing="-0.01em">@${USERNAME}</text>
-    <text x="${840 - padX}" y="34" text-anchor="end" fill="#52525B" font-size="11.5">Updated ${updatedAt}</text>
+  <!-- Corner Precision Brackets -->
+  <path d="M 1 13 V 1 H 13" stroke="#FFFFFF" stroke-width="1.5" />
+  <path d="M 827 1 H 839 V 13" stroke="#FFFFFF" stroke-width="1.5" />
+  <path d="M 1 191 V 203 H 13" stroke="#FFFFFF" stroke-width="1.5" />
+  <path d="M 827 203 H 839 V 191" stroke="#FFFFFF" stroke-width="1.5" />
+
+  <!-- Minimal Telemetry Header -->
+  <g>
+    <rect x="${padX}" y="26" width="6" height="6" fill="#FFFFFF" />
+    <text x="${padX + 14}" y="33" class="mono" fill="#FFFFFF" font-size="11.5" font-weight="600" letter-spacing="0.14em">SYS // ${USERNAME.toUpperCase()}</text>
+    <text x="${840 - padX}" y="33" text-anchor="end" class="mono" fill="#737373" font-size="10.5" letter-spacing="0.1em">TELEMETRY NOMINAL · ${updatedAt}</text>
   </g>
 
-  <!-- 4 Clean KPI Columns (No vertical dividers) -->
-  <g class="sans">
+  <line x1="${padX}" y1="48" x2="${840 - padX}" y2="48" stroke="#1A1A1A" stroke-width="1" />
+
+  <!-- 4 Clean KPI Blocks -->
+  <g>
     <!-- Contributions -->
-    <text x="${padX}" y="68" fill="#71717A" font-size="12" font-weight="500">Contributions</text>
-    <text x="${padX}" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${totalContribs.toLocaleString('en-US')}</text>
+    <text x="${padX}" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">CONTRIBUTIONS</text>
+    <text x="${padX}" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">${totalContribs.toLocaleString('en-US')}</text>
 
     <!-- Streak -->
-    <text x="242" y="68" fill="#71717A" font-size="12" font-weight="500">Current streak</text>
-    <text x="242" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${currentStreak}d<tspan font-size="13" font-weight="400" fill="#52525B">  / ${longestStreak}d best</tspan></text>
+    <text x="242" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">ACTIVE STREAK</text>
+    <text x="242" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">${currentStreak}D<tspan class="mono" font-size="11.5" font-weight="400" fill="#525252" letter-spacing="0.06em"> / MAX ${longestStreak}D</tspan></text>
 
     <!-- Pull Requests -->
-    <text x="480" y="68" fill="#71717A" font-size="12" font-weight="500">Pull requests</text>
-    <text x="480" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${totalPRs}</text>
+    <text x="480" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">PULL REQUESTS</text>
+    <text x="480" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">${totalPRs}</text>
 
     <!-- Repositories -->
-    <text x="668" y="68" fill="#71717A" font-size="12" font-weight="500">Repositories</text>
-    <text x="668" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${repoCount}</text>
+    <text x="668" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">REPOSITORIES</text>
+    <text x="668" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">${repoCount}</text>
   </g>
 
-  <!-- Subtle Hairline -->
-  <line x1="${padX}" y1="124" x2="${840 - padX}" y2="124" stroke="#18181B" stroke-width="1" />
+  <line x1="${padX}" y1="126" x2="${840 - padX}" y2="126" stroke="#1A1A1A" stroke-width="1" />
 
-  <!-- Language Pill Bar & Inline Legend -->
-  <g class="sans">
+  <!-- Linear Stack Bar & Legend -->
+  <g>
     ${barSegments}
     ${legendItems}
   </g>
