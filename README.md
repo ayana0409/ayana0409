@@ -80,13 +80,6 @@
 
 <div align="center">
   <a href="https://github.com/ayana0409">
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=ayana0409&show_icons=true&hide=contribs&title_color=38bdf8&text_color=e2e8f0&icon_color=38bdf8&bg_color=0d1117&hide_border=true" alt="ayana0409's GitHub stats" />
-  </a>
-  <a href="https://github.com/ayana0409">
-    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ayana0409&layout=compact&langs_count=6&title_color=38bdf8&text_color=e2e8f0&bg_color=0d1117&hide_border=true" alt="Top Languages" />
-  </a>
-  <br />
-  <a href="https://github.com/ayana0409">
-    <img height="165" src="https://github-readme-streak-stats.herokuapp.com/?user=ayana0409&stroke=334155&background=0d1117&ring=38bdf8&fire=38bdf8&currStreakNum=ffffff&currStreakLabel=38bdf8&sideNums=ffffff&sideLabels=e2e8f0&dates=94a3b8&hide_border=true" alt="GitHub Streak" />
+    <img width="100%" src="./profile/dashboard.svg" alt="GitHub Telemetry" />
   </a>
 </div>
