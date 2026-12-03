@@ -12,10 +12,7 @@ if (!TOKEN) {
 const query = `
   query($login: String!) {
     user(login: $login) {
-      createdAt
       contributionsCollection {
-        totalCommitContributions
-        restrictedContributionsCount
         totalPullRequestContributions
         contributionCalendar {
           totalContributions
@@ -76,7 +73,6 @@ function calculateStreak(weeks) {
     }
   }
 
-  // Tính chuỗi liên tiếp tính từ hôm nay (hoặc hôm qua nếu hôm nay chưa commit)
   for (let i = days.length - 1; i >= 0; i--) {
     if (days[i].contributionCount > 0) {
       currentStreak++;
@@ -105,7 +101,7 @@ function aggregateLanguages(repos) {
     .slice(0, 5);
 
   const total = sorted.reduce((acc, [, s]) => acc + s, 0) || 1;
-  // Bảng màu monochrome tương phản cao từ trắng sáng xuống xám đậm
+  // Thang sắc độ monochrome tinh tế từ trắng sáng đến xám than
   const palette = ['#FAFAFA', '#A1A1AA', '#71717A', '#52525B', '#3F3F46'];
 
   return sorted.map(([name, size], idx) => ({
@@ -118,81 +114,71 @@ function aggregateLanguages(repos) {
 
 function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestStreak, langs }) {
   const updatedAt = new Date().toISOString().slice(0, 10);
-  const barWidth = 776;
-  let currentX = 32;
+  const padX = 36;
+  const barWidth = 840 - padX * 2;
+  const gap = 4;
+  let currentX = padX;
 
   const barSegments = langs
     .map((l, i) => {
-      const w = Math.max(4, Math.round(l.ratio * barWidth) - (i < langs.length - 1 ? 3 : 0));
-      const rect = `<rect x="${currentX}" y="152" width="${w}" height="8" rx="2" fill="${l.color}" />`;
-      currentX += w + 3;
+      const w = Math.max(6, Math.round(l.ratio * barWidth) - (i < langs.length - 1 ? gap : 0));
+      const rect = `<rect x="${currentX}" y="142" width="${w}" height="6" rx="3" fill="${l.color}" />`;
+      currentX += w + gap;
       return rect;
     })
     .join('\n    ');
 
   const legendItems = langs
     .map((l, i) => {
-      const x = 32 + i * 156;
+      const x = padX + i * 155;
       return `
-      <g transform="translate(${x}, 182)">
-        <rect x="0" y="-8" width="8" height="8" rx="1.5" fill="${l.color}" />
-        <text x="14" y="0" fill="#E4E4E7" font-size="12" font-weight="600">${l.name}</text>
-        <text x="14" y="15" fill="#71717A" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${l.pct}%</text>
+      <g transform="translate(${x}, 170)">
+        <circle cx="4" cy="-4" r="3.5" fill="${l.color}" />
+        <text x="14" y="0" fill="#D4D4D8" font-size="12" font-weight="500">${l.name}</text>
+        <text x="92" y="0" fill="#71717A" font-size="12">${l.pct}%</text>
       </g>`;
     })
     .join('');
 
-  return `<svg width="840" height="220" viewBox="0 0 840 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#18181B" stroke-width="1"/>
-    </pattern>
-  </defs>
+  return `<svg width="840" height="196" viewBox="0 0 840 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
 
-  <!-- Base Card -->
-  <rect x="0.5" y="0.5" width="839" height="219" rx="12" fill="#09090B" stroke="#27272A"/>
-  <rect x="1" y="1" width="838" height="218" rx="11.5" fill="url(#grid)" opacity="0.65"/>
+  <!-- Clean Matte Surface -->
+  <rect x="0.5" y="0.5" width="839" height="195" rx="14" fill="#09090B" stroke="#27272A" />
 
-  <!-- Header Telemetry Bar -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-    <circle cx="36" cy="30" r="4" fill="#FAFAFA"/>
-    <text x="48" y="34" fill="#FAFAFA" font-size="13" font-weight="700" letter-spacing="0.08em">GITHUB TELEMETRY // ${USERNAME.toUpperCase()}</text>
-    <text x="808" y="34" text-anchor="end" fill="#71717A" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">SYNCED ${updatedAt} UTC</text>
+  <!-- Minimal Header -->
+  <g class="sans">
+    <text x="${padX}" y="34" fill="#FAFAFA" font-size="13" font-weight="600" letter-spacing="-0.01em">@${USERNAME}</text>
+    <text x="${840 - padX}" y="34" text-anchor="end" fill="#52525B" font-size="11.5">Updated ${updatedAt}</text>
   </g>
 
-  <line x1="32" y1="48" x2="808" y2="48" stroke="#27272A" stroke-width="1"/>
+  <!-- 4 Clean KPI Columns (No vertical dividers) -->
+  <g class="sans">
+    <!-- Contributions -->
+    <text x="${padX}" y="68" fill="#71717A" font-size="12" font-weight="500">Contributions</text>
+    <text x="${padX}" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${totalContribs.toLocaleString('en-US')}</text>
 
-  <!-- 4 Metric Blocks -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-    <!-- Block 1 -->
-    <text x="32" y="74" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.06em">CONTRIBUTIONS (1Y)</text>
-    <text x="32" y="106" fill="#FAFAFA" font-size="28" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${totalContribs.toLocaleString('en-US')}</text>
+    <!-- Streak -->
+    <text x="242" y="68" fill="#71717A" font-size="12" font-weight="500">Current streak</text>
+    <text x="242" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${currentStreak}d<tspan font-size="13" font-weight="400" fill="#52525B">  / ${longestStreak}d best</tspan></text>
 
-    <line x1="220" y1="62" x2="220" y2="112" stroke="#27272A" stroke-width="1"/>
+    <!-- Pull Requests -->
+    <text x="480" y="68" fill="#71717A" font-size="12" font-weight="500">Pull requests</text>
+    <text x="480" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${totalPRs}</text>
 
-    <!-- Block 2 -->
-    <text x="240" y="74" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.06em">ACTIVE STREAK</text>
-    <text x="240" y="106" fill="#FAFAFA" font-size="28" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${currentStreak}<tspan font-size="14" fill="#A1A1AA"> days</tspan></text>
-    <text x="355" y="104" fill="#52525B" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(MAX ${longestStreak}d)</text>
-
-    <line x1="448" y1="62" x2="448" y2="112" stroke="#27272A" stroke-width="1"/>
-
-    <!-- Block 3 -->
-    <text x="468" y="74" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.06em">PULL REQUESTS</text>
-    <text x="468" y="106" fill="#FAFAFA" font-size="28" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${totalPRs}</text>
-
-    <line x1="636" y1="62" x2="636" y2="112" stroke="#27272A" stroke-width="1"/>
-
-    <!-- Block 4 -->
-    <text x="656" y="74" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.06em">REPOSITORIES</text>
-    <text x="656" y="106" fill="#FAFAFA" font-size="28" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${repoCount}</text>
+    <!-- Repositories -->
+    <text x="668" y="68" fill="#71717A" font-size="12" font-weight="500">Repositories</text>
+    <text x="668" y="102" class="num" fill="#FAFAFA" font-size="28" font-weight="600" letter-spacing="-0.03em">${repoCount}</text>
   </g>
 
-  <line x1="32" y1="126" x2="808" y2="126" stroke="#27272A" stroke-width="1"/>
+  <!-- Subtle Hairline -->
+  <line x1="${padX}" y1="124" x2="${840 - padX}" y2="124" stroke="#18181B" stroke-width="1" />
 
-  <!-- Language Distribution -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-    <text x="32" y="143" fill="#71717A" font-size="10" font-weight="600" letter-spacing="0.08em">CORE CODEBASE DISTRIBUTION</text>
+  <!-- Language Pill Bar & Inline Legend -->
+  <g class="sans">
     ${barSegments}
     ${legendItems}
   </g>
