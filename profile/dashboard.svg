@@ -1,80 +1,80 @@
-<svg width="840" height="204" viewBox="0 0 840 204" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="800" height="202" viewBox="0 0 800 202" fill="none" text-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+    .mono { font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace; font-variant-numeric: tabular-nums; }
   </style>
 
   <!-- Pure Black Aerospace Surface -->
-  <rect x="0.5" y="0.5" width="839" height="203" fill="#000000" stroke="#262626" />
+  <rect x="0.5" y="0.5" width="799" height="201" fill="#000000" stroke="#2E2E2E" />
 
   <!-- Corner Precision Brackets -->
-  <path d="M 1 13 V 1 H 13" stroke="#FFFFFF" stroke-width="1.5" />
-  <path d="M 827 1 H 839 V 13" stroke="#FFFFFF" stroke-width="1.5" />
-  <path d="M 1 191 V 203 H 13" stroke="#FFFFFF" stroke-width="1.5" />
-  <path d="M 827 203 H 839 V 191" stroke="#FFFFFF" stroke-width="1.5" />
+  <path d="M 1 14 V 1 H 14" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M 786 1 H 799 V 14" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M 1 188 V 201 H 14" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M 786 201 H 799 V 188" stroke="#FFFFFF" stroke-width="2" />
 
-  <!-- Minimal Telemetry Header -->
+  <!-- Telemetry Header -->
   <g>
-    <rect x="36" y="26" width="6" height="6" fill="#FFFFFF" />
-    <text x="50" y="33" class="mono" fill="#FFFFFF" font-size="11.5" font-weight="600" letter-spacing="0.14em">SYS // AYANA0409</text>
-    <text x="804" y="33" text-anchor="end" class="mono" fill="#737373" font-size="10.5" letter-spacing="0.1em">TELEMETRY NOMINAL · 2026-12-03</text>
+    <rect x="32" y="24" width="7" height="7" fill="#FFFFFF" />
+    <text x="47" y="32" class="mono" fill="#FFFFFF" font-size="12.5" font-weight="700" letter-spacing="0.1em">SYS // AYANA0409</text>
+    <text x="768" y="32" text-anchor="end" class="mono" fill="#8C8C8C" font-size="11.5" font-weight="600" letter-spacing="0.06em">NOMINAL · 2026-12-03</text>
   </g>
 
-  <line x1="36" y1="48" x2="804" y2="48" stroke="#1A1A1A" stroke-width="1" />
+  <line x1="32" y1="46" x2="768" y2="46" stroke="#222222" stroke-width="1" />
 
-  <!-- 4 Clean KPI Blocks -->
+  <!-- 4 Bold KPI Blocks -->
   <g>
     <!-- Contributions -->
-    <text x="36" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">CONTRIBUTIONS</text>
-    <text x="36" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">844</text>
+    <text x="32" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">CONTRIBUTIONS</text>
+    <text x="32" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">845</text>
 
     <!-- Streak -->
-    <text x="242" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">ACTIVE STREAK</text>
-    <text x="242" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">19D<tspan class="mono" font-size="11.5" font-weight="400" fill="#525252" letter-spacing="0.06em"> / MAX 19D</tspan></text>
+    <text x="228" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">ACTIVE STREAK</text>
+    <text x="228" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">19D<tspan class="mono" font-size="12.5" font-weight="600" fill="#737373"> / MAX 19D</tspan></text>
 
     <!-- Pull Requests -->
-    <text x="480" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">PULL REQUESTS</text>
-    <text x="480" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">3</text>
+    <text x="456" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">PULL REQUESTS</text>
+    <text x="456" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">3</text>
 
     <!-- Repositories -->
-    <text x="668" y="72" class="mono" fill="#737373" font-size="10" letter-spacing="0.14em">REPOSITORIES</text>
-    <text x="668" y="106" class="sans" fill="#FFFFFF" font-size="30" font-weight="600" letter-spacing="-0.03em">30</text>
+    <text x="636" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">REPOSITORIES</text>
+    <text x="636" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">30</text>
   </g>
 
-  <line x1="36" y1="126" x2="804" y2="126" stroke="#1A1A1A" stroke-width="1" />
+  <line x1="32" y1="124" x2="768" y2="124" stroke="#222222" stroke-width="1" />
 
   <!-- Linear Stack Bar & Legend -->
   <g>
-    <rect x="36" y="142" width="273" height="5" fill="#FFFFFF" />
-    <rect x="312" y="142" width="191" height="5" fill="#A3A3A3" />
-    <rect x="506" y="142" width="157" height="5" fill="#737373" />
-    <rect x="666" y="142" width="122" height="5" fill="#404040" />
-    <rect x="791" y="142" width="13" height="5" fill="#262626" />
+    <rect x="32" y="140" width="253" height="6" fill="#FFFFFF" />
+    <rect x="288" y="140" width="177" height="6" fill="#B5B5B5" />
+    <rect x="468" y="140" width="146" height="6" fill="#828282" />
+    <rect x="617" y="140" width="112" height="6" fill="#525252" />
+    <rect x="732" y="140" width="36" height="6" fill="#333333" />
     
-      <g transform="translate(36, 168)">
-        <rect x="0" y="-7" width="7" height="7" fill="#FFFFFF" />
-        <text x="13" y="0" class="sans" fill="#E5E5E5" font-size="11.5" font-weight="500" letter-spacing="0.02em">TYPESCRIPT</text>
-        <text x="13" y="14" class="mono" fill="#737373" font-size="10.5">35.9%</text>
+      <g transform="translate(32, 168)">
+        <rect x="0" y="-9" width="8" height="8" fill="#FFFFFF" />
+        <text x="14" y="0" class="sans" fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">TYPESCRIPT</text>
+        <text x="14" y="16" class="mono" fill="#999999" font-size="11.5" font-weight="600">34.7%</text>
       </g>
-      <g transform="translate(191, 168)">
-        <rect x="0" y="-7" width="7" height="7" fill="#A3A3A3" />
-        <text x="13" y="0" class="sans" fill="#E5E5E5" font-size="11.5" font-weight="500" letter-spacing="0.02em">JAVASCRIPT</text>
-        <text x="13" y="14" class="mono" fill="#737373" font-size="10.5">25.3%</text>
+      <g transform="translate(180, 168)">
+        <rect x="0" y="-9" width="8" height="8" fill="#B5B5B5" />
+        <text x="14" y="0" class="sans" fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">JAVASCRIPT</text>
+        <text x="14" y="16" class="mono" fill="#999999" font-size="11.5" font-weight="600">24.4%</text>
       </g>
-      <g transform="translate(346, 168)">
-        <rect x="0" y="-7" width="7" height="7" fill="#737373" />
-        <text x="13" y="0" class="sans" fill="#E5E5E5" font-size="11.5" font-weight="500" letter-spacing="0.02em">C#</text>
-        <text x="13" y="14" class="mono" fill="#737373" font-size="10.5">20.9%</text>
+      <g transform="translate(328, 168)">
+        <rect x="0" y="-9" width="8" height="8" fill="#828282" />
+        <text x="14" y="0" class="sans" fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">C#</text>
+        <text x="14" y="16" class="mono" fill="#999999" font-size="11.5" font-weight="600">20.2%</text>
       </g>
-      <g transform="translate(501, 168)">
-        <rect x="0" y="-7" width="7" height="7" fill="#404040" />
-        <text x="13" y="0" class="sans" fill="#E5E5E5" font-size="11.5" font-weight="500" letter-spacing="0.02em">JAVA</text>
-        <text x="13" y="14" class="mono" fill="#737373" font-size="10.5">16.2%</text>
+      <g transform="translate(476, 168)">
+        <rect x="0" y="-9" width="8" height="8" fill="#525252" />
+        <text x="14" y="0" class="sans" fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">JAVA</text>
+        <text x="14" y="16" class="mono" fill="#999999" font-size="11.5" font-weight="600">15.7%</text>
       </g>
-      <g transform="translate(656, 168)">
-        <rect x="0" y="-7" width="7" height="7" fill="#262626" />
-        <text x="13" y="0" class="sans" fill="#E5E5E5" font-size="11.5" font-weight="500" letter-spacing="0.02em">C++</text>
-        <text x="13" y="14" class="mono" fill="#737373" font-size="10.5">1.7%</text>
+      <g transform="translate(624, 168)">
+        <rect x="0" y="-9" width="8" height="8" fill="#333333" />
+        <text x="14" y="0" class="sans" fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">GO</text>
+        <text x="14" y="16" class="mono" fill="#999999" font-size="11.5" font-weight="600">4.9%</text>
       </g>
   </g>
 </svg>
