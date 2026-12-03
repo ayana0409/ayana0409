@@ -128,6 +128,9 @@ function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestS
   const gap = 3;
   let currentX = padX;
 
+  const sansFont = `"Segoe UI", Arial, Helvetica, sans-serif`;
+  const monoFont = `Consolas, "Liberation Mono", Menlo, Courier, monospace`;
+
   const barSegments = langs
     .map((l, i) => {
       const w = Math.max(6, Math.round(l.ratio * barWidth) - (i < langs.length - 1 ? gap : 0));
@@ -135,83 +138,63 @@ function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestS
       currentX += w + gap;
       return rect;
     })
-    .join('\n      ');
+    .join('\n    ');
 
   const legendItems = langs
     .map((l, i) => {
       const x = padX + i * 148;
-      const delay = (0.45 + i * 0.06).toFixed(2);
       return `
-      <g class="fade-in" style="animation-delay: ${delay}s" transform="translate(${x}, 168)">
-        <rect x="0" y="-9" width="8" height="8" fill="${l.color}" />
-        <text x="14" y="0" class="sans" fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">${l.name.toUpperCase()}</text>
-        <text x="14" y="16" class="mono" fill="#999999" font-size="11.5" font-weight="600">${l.pct}%</text>
-      </g>`;
+    <g transform="translate(${x}, 168)">
+      <rect x="0" y="-9" width="8" height="8" fill="${l.color}" />
+      <text x="14" y="0" font-family='${sansFont}' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">${l.name.toUpperCase()}</text>
+      <text x="14" y="16" font-family='${monoFont}' fill="#999999" font-size="11.5" font-weight="600">${l.pct}%</text>
+    </g>`;
     })
     .join('');
 
   return `<svg width="800" height="202" viewBox="0 0 800 202" fill="none" text-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
-    .mono { font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace; font-variant-numeric: tabular-nums; }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes expandBar {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-
-    .beacon {
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-
-    .kpi {
-      opacity: 0;
-      animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .fade-in {
-      opacity: 0;
-      animation: fadeIn 0.5s ease-out forwards;
-    }
-
-    .bar-track {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: expandBar 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
-    }
-  </style>
+  <defs>
+    <!-- Dải sáng quét ngang kiểu Telemetry -->
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="798" height="200" />
+    </clipPath>
+  </defs>
 
   <!-- Pure Black Aerospace Surface -->
   <rect x="0.5" y="0.5" width="799" height="201" fill="#000000" stroke="#2E2E2E" />
 
-  <!-- Corner Precision Brackets -->
-  <g class="fade-in" style="animation-delay: 0.05s">
-    <path d="M 1 14 V 1 H 14" stroke="#FFFFFF" stroke-width="2" />
-    <path d="M 786 1 H 799 V 14" stroke="#FFFFFF" stroke-width="2" />
-    <path d="M 1 188 V 201 H 14" stroke="#FFFFFF" stroke-width="2" />
-    <path d="M 786 201 H 799 V 188" stroke="#FFFFFF" stroke-width="2" />
+  <!-- Tia quét Telemetry chạy ngang liên tục -->
+  <g clip-path="url(#cardClip)">
+    <rect x="-220" y="1" width="220" height="200" fill="url(#scanGrad)">
+      <animate attributeName="x" from="-220" to="800" dur="4.5s" repeatCount="indefinite" />
+    </rect>
   </g>
 
-  <!-- Telemetry Header -->
+  <!-- Corner Precision Brackets -->
+  <path d="M 1 14 V 1 H 14" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M 786 1 H 799 V 14" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M 1 188 V 201 H 14" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M 786 201 H 799 V 188" stroke="#FFFFFF" stroke-width="2" />
+
+  <!-- Telemetry Header + Live Pulse Beacon -->
   <g>
-    <rect class="beacon" x="${padX}" y="24" width="7" height="7" fill="#FFFFFF" />
-    <text x="${padX + 15}" y="32" class="mono" fill="#FFFFFF" font-size="12.5" font-weight="700" letter-spacing="0.1em">SYS // ${USERNAME.toUpperCase()}</text>
-    <text x="${800 - padX}" y="32" text-anchor="end" class="mono" fill="#8C8C8C" font-size="11.5" font-weight="600" letter-spacing="0.06em">NOMINAL · ${updatedAt}</text>
+    <!-- Vòng sóng tỏa ra liên tục -->
+    <circle cx="${padX + 4}" cy="28" r="4" stroke="#FFFFFF" stroke-width="1.5" fill="none">
+      <animate attributeName="r" values="4;11;11" dur="2.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;0;0" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <!-- Tâm đèn tín hiệu -->
+    <circle cx="${padX + 4}" cy="28" r="3.5" fill="#FFFFFF">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+
+    <text x="${padX + 18}" y="32" font-family='${monoFont}' fill="#FFFFFF" font-size="12.5" font-weight="700" letter-spacing="0.1em">SYS // ${USERNAME.toUpperCase()}</text>
+    <text x="${800 - padX}" y="32" text-anchor="end" font-family='${monoFont}' fill="#8C8C8C" font-size="11.5" font-weight="600" letter-spacing="0.06em">NOMINAL · ${updatedAt}</text>
   </g>
 
   <line x1="${padX}" y1="46" x2="${800 - padX}" y2="46" stroke="#222222" stroke-width="1" />
@@ -219,37 +202,32 @@ function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestS
   <!-- 4 Bold KPI Blocks -->
   <g>
     <!-- Contributions -->
-    <g class="kpi" style="animation-delay: 0.08s">
-      <text x="${padX}" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">CONTRIBUTIONS</text>
-      <text x="${padX}" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">${totalContribs.toLocaleString('en-US')}</text>
-    </g>
+    <text x="${padX}" y="70" font-family='${monoFont}' fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">CONTRIBUTIONS</text>
+    <text x="${padX}" y="106" font-family='${sansFont}' fill="#FFFFFF" font-size="32" font-weight="700">${totalContribs.toLocaleString('en-US')}</text>
 
     <!-- Streak -->
-    <g class="kpi" style="animation-delay: 0.16s">
-      <text x="228" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">ACTIVE STREAK</text>
-      <text x="228" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">${currentStreak}D<tspan class="mono" font-size="12.5" font-weight="600" fill="#737373"> / MAX ${longestStreak}D</tspan></text>
-    </g>
+    <text x="228" y="70" font-family='${monoFont}' fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">ACTIVE STREAK</text>
+    <text x="228" y="106" font-family='${sansFont}' fill="#FFFFFF" font-size="32" font-weight="700">${currentStreak}D<tspan font-family='${monoFont}' font-size="12.5" font-weight="600" fill="#737373"> / MAX ${longestStreak}D</tspan></text>
 
     <!-- Pull Requests -->
-    <g class="kpi" style="animation-delay: 0.24s">
-      <text x="456" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">PULL REQUESTS</text>
-      <text x="456" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">${totalPRs}</text>
-    </g>
+    <text x="456" y="70" font-family='${monoFont}' fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">PULL REQUESTS</text>
+    <text x="456" y="106" font-family='${sansFont}' fill="#FFFFFF" font-size="32" font-weight="700">${totalPRs}</text>
 
     <!-- Repositories -->
-    <g class="kpi" style="animation-delay: 0.32s">
-      <text x="636" y="70" class="mono" fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">REPOSITORIES</text>
-      <text x="636" y="106" class="sans" fill="#FFFFFF" font-size="32" font-weight="700">${repoCount}</text>
-    </g>
+    <text x="636" y="70" font-family='${monoFont}' fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">REPOSITORIES</text>
+    <text x="636" y="106" font-family='${sansFont}' fill="#FFFFFF" font-size="32" font-weight="700">${repoCount}</text>
   </g>
 
+  <!-- Đường kẻ ngang có điểm sáng chạy qua định kỳ -->
   <line x1="${padX}" y1="124" x2="${800 - padX}" y2="124" stroke="#222222" stroke-width="1" />
+  <rect x="${padX}" y="123.5" width="60" height="1.5" fill="#FFFFFF" opacity="0.7">
+    <animate attributeName="x" from="${padX}" to="${800 - padX - 60}" dur="4.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;0.8;0.8;0" dur="4.5s" repeatCount="indefinite" />
+  </rect>
 
   <!-- Linear Stack Bar & Legend -->
   <g>
-    <g class="bar-track">
-      ${barSegments}
-    </g>
+    ${barSegments}
     ${legendItems}
   </g>
 </svg>`;
