@@ -194,7 +194,7 @@ function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestS
     </circle>
 
     <text x="${padX + 18}" y="32" font-family='${monoFont}' fill="#FFFFFF" font-size="12.5" font-weight="700" letter-spacing="0.1em">SYS // ${USERNAME.toUpperCase()}</text>
-    <text x="${800 - padX}" y="32" text-anchor="end" font-family='${monoFont}' fill="#8C8C8C" font-size="11.5" font-weight="600" letter-spacing="0.06em">NOMINAL · ${updatedAt}</text>
+    <text x="${800 - padX}" y="32" text-anchor="end" font-family='${monoFont}' fill="#8C8C8C" font-size="11.5" font-weight="600" letter-spacing="0.06em">UPDATED · ${updatedAt}</text>
   </g>
 
   <line x1="${padX}" y1="46" x2="${800 - padX}" y2="46" stroke="#222222" stroke-width="1" />
@@ -207,7 +207,7 @@ function renderSVG({ totalContribs, totalPRs, repoCount, currentStreak, longestS
 
     <!-- Streak -->
     <text x="228" y="70" font-family='${monoFont}' fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">ACTIVE STREAK</text>
-    <text x="228" y="106" font-family='${sansFont}' fill="#FFFFFF" font-size="32" font-weight="700">${currentStreak}D<tspan font-family='${monoFont}' font-size="12.5" font-weight="600" fill="#737373"> / MAX ${longestStreak}D</tspan></text>
+    <text x="228" y="106" font-family='${sansFont}' fill="#FFFFFF" font-size="32" font-weight="700">${currentStreak}D</text>
 
     <!-- Pull Requests -->
     <text x="456" y="70" font-family='${monoFont}' fill="#999999" font-size="11" font-weight="700" letter-spacing="0.1em">PULL REQUESTS</text>
