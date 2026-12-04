@@ -1,12 +1,10 @@
 <div align="center">
-  <img alt="Banner" width="100%" src="https://pbs.twimg.com/media/GlC8WObXAAAS3mV?format=jpg&name=medium" />
-  <h1>Hi, I'm Thuan👋</h1>
-  <h3>Software Engineer</h3>
-
+  <img width="100%" src="./profile/header.svg" alt="Duong Doan Thuan" />
+  <br /><br />
   <p>
-    <a href="https://thuandd.pages.dev" target="_blank"><img src="https://img.shields.io/badge/Portfolio-thuandd.pages.dev-0f172a?style=for-the-badge&logo=cloudflarepages&logoColor=white" alt="Portfolio" /></a>
-    <a href="https://www.linkedin.com/in/thu%E1%BA%ADn-d%C6%B0%C6%A1ng-b7767634a" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-    <a href="mailto:duongdoanthuan2003@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+    <a href="https://thuandd.pages.dev" target="_blank"><img src="https://img.shields.io/badge/Portfolio-thuandd.pages.dev-000000?style=for-the-badge&logo=cloudflarepages&logoColor=white" alt="Portfolio" /></a>
+    <a href="https://www.linkedin.com/in/thu%E1%BA%ADn-d%C6%B0%C6%A1ng-b7767634a" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-Connect-000000?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+    <a href="mailto:duongdoanthuan2003@gmail.com"><img src="https://img.shields.io/badge/Email-duongdoanthuan2003@gmail.com-000000?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   </p>
 </div>
 
