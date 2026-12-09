@@ -73,31 +73,31 @@
 
   <!-- Linear Stack Bar & Legend -->
   <g>
-    <rect x="32" y="140" width="267" height="6" fill="#FFFFFF" />
-    <rect x="302" y="140" width="180" height="6" fill="#B5B5B5" />
-    <rect x="485" y="140" width="145" height="6" fill="#828282" />
-    <rect x="633" y="140" width="119" height="6" fill="#525252" />
+    <rect x="32" y="140" width="262" height="6" fill="#FFFFFF" />
+    <rect x="297" y="140" width="182" height="6" fill="#B5B5B5" />
+    <rect x="482" y="140" width="147" height="6" fill="#828282" />
+    <rect x="632" y="140" width="120" height="6" fill="#525252" />
     <rect x="755" y="140" width="13" height="6" fill="#333333" />
     
     <g transform="translate(32, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#FFFFFF" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">TYPESCRIPT</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">36.7%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">36.1%</text>
     </g>
     <g transform="translate(180, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#B5B5B5" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">JAVASCRIPT</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">24.8%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">25.1%</text>
     </g>
     <g transform="translate(328, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#828282" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">C#</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">20.2%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">20.4%</text>
     </g>
     <g transform="translate(476, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#525252" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">JAVA</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">16.6%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">16.7%</text>
     </g>
     <g transform="translate(624, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#333333" />
