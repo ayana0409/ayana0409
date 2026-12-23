@@ -40,7 +40,7 @@
     </circle>
 
     <text x="50" y="32" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#FFFFFF" font-size="12.5" font-weight="700" letter-spacing="0.1em">SYS // AYANA0409</text>
-    <text x="768" y="32" text-anchor="end" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#8C8C8C" font-size="11.5" font-weight="600" letter-spacing="0.06em">UPDATED · 2026-12-22</text>
+    <text x="768" y="32" text-anchor="end" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#8C8C8C" font-size="11.5" font-weight="600" letter-spacing="0.06em">UPDATED · 2026-12-23</text>
   </g>
 
   <line x1="32" y1="46" x2="768" y2="46" stroke="#222222" stroke-width="1" />
@@ -73,36 +73,36 @@
 
   <!-- Linear Stack Bar & Legend -->
   <g>
-    <rect x="32" y="140" width="256" height="6" fill="#FFFFFF" />
-    <rect x="291" y="140" width="174" height="6" fill="#B5B5B5" />
-    <rect x="468" y="140" width="161" height="6" fill="#828282" />
-    <rect x="632" y="140" width="121" height="6" fill="#525252" />
+    <rect x="32" y="140" width="255" height="6" fill="#FFFFFF" />
+    <rect x="290" y="140" width="173" height="6" fill="#B5B5B5" />
+    <rect x="466" y="140" width="160" height="6" fill="#828282" />
+    <rect x="629" y="140" width="124" height="6" fill="#525252" />
     <rect x="756" y="140" width="12" height="6" fill="#333333" />
     
     <g transform="translate(32, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#FFFFFF" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">TYPESCRIPT</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">35.2%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">35.1%</text>
     </g>
     <g transform="translate(180, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#B5B5B5" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">JAVASCRIPT</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">24.0%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">23.9%</text>
     </g>
     <g transform="translate(328, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#828282" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">C#</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">22.3%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">22.2%</text>
     </g>
     <g transform="translate(476, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#525252" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">JAVA</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">16.8%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">17.2%</text>
     </g>
     <g transform="translate(624, 168)">
       <rect x="0" y="-9" width="8" height="8" fill="#333333" />
       <text x="14" y="0" font-family='"Segoe UI", Arial, Helvetica, sans-serif' fill="#F5F5F5" font-size="12" font-weight="700" letter-spacing="0.03em">C++</text>
-      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">1.7%</text>
+      <text x="14" y="16" font-family='Consolas, "Liberation Mono", Menlo, Courier, monospace' fill="#999999" font-size="11.5" font-weight="600">1.6%</text>
     </g>
   </g>
 </svg>
